@@ -378,7 +378,7 @@ export default function Home() {
     return <div className="min-h-screen flex items-center justify-center text-slate-400 bg-slate-50">加载中…</div>;
   }
 
-  const inputCls = "w-full border border-slate-300 rounded-lg px-3 py-2.5 text-base bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow";
+  const inputCls = "w-full border border-slate-300 rounded-lg px-3 py-2.5 text-base bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow";
 
   function statusBadge(s: string) {
     if (s === "generating") return <span className="inline-flex items-center rounded-full bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20 px-2 py-0.5 text-xs font-medium">生成中</span>;
@@ -408,7 +408,7 @@ export default function Home() {
       <nav className="grid grid-cols-4 gap-1 mb-5 p-1 bg-slate-200/50 rounded-xl">
         {([["dashboard","作战台"],["analyze","分析"],["history","档案"],["knowledge","军火库"]] as const).map(([k,v]) => (
           <button key={k} onClick={() => { setTab(k as typeof tab); setDetail(null); }}
-            className={`py-2 rounded-lg text-sm font-medium transition-all ${tab===k?"bg-white shadow-sm text-indigo-600":"text-slate-500 hover:text-slate-700"}`}>
+            className={`py-2 rounded-lg text-sm font-medium transition-all ${tab===k?"bg-white shadow-xs text-indigo-600":"text-slate-500 hover:text-slate-700"}`}>
             {v}
           </button>
         ))}
@@ -605,7 +605,7 @@ export default function Home() {
               {Object.entries(STAGES).map(([k,v])=>(
                 <button key={k} onClick={()=>updateStage(detail.id,k)}
                   className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
-                    detail.stage===k ? "bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/30" : "border-slate-200 text-slate-500 hover:border-indigo-300"}`}>
+                    detail.stage===k ? "bg-indigo-600 text-white border-indigo-600 shadow-xs shadow-indigo-500/30" : "border-slate-200 text-slate-500 hover:border-indigo-300"}`}>
                   {v}
                 </button>
               ))}
@@ -627,7 +627,7 @@ export default function Home() {
           <div className="flex items-center justify-between mt-5 mb-2.5">
             <h3 className="font-bold text-sm text-slate-800">交互记录 ({detail.interactions.length})</h3>
             <button onClick={()=>{setShowParseModal(true);setParsed(null);}}
-              className="text-xs bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white px-3 py-2 rounded-lg font-medium shadow-sm hover:brightness-110 transition-all">
+              className="text-xs bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white px-3 py-2 rounded-lg font-medium shadow-xs hover:brightness-110 transition-all">
               ✨ AI 解析聊天记录
             </button>
           </div>
@@ -692,10 +692,10 @@ export default function Home() {
             <div className="relative">
               <h3 className="font-bold text-white">🔫 话术军火</h3>
               <p className="text-xs text-purple-100 mt-0.5 mb-2.5">输入客户原话，从社区实战知识库调取弹药</p>
-              <textarea rows={2} className="w-full border-0 rounded-xl px-3 py-2.5 text-sm bg-white/95 placeholder:text-purple-300 focus:outline-none focus:ring-2 focus:ring-white/50" placeholder='例：客户说"你们比XX品牌贵了20%，我再考虑考虑"'
+              <textarea rows={2} className="w-full border-0 rounded-xl px-3 py-2.5 text-sm bg-white/95 placeholder:text-purple-300 focus:outline-hidden focus:ring-2 focus:ring-white/50" placeholder='例：客户说"你们比XX品牌贵了20%，我再考虑考虑"'
                 value={situation} onChange={e=>setSituation(e.target.value)}/>
               <button onClick={getAdvice} disabled={adviceLoading||!situation.trim()}
-                className="mt-2 w-full bg-white text-purple-700 rounded-xl py-2.5 text-sm font-bold shadow disabled:opacity-50 hover:bg-purple-50 transition-colors">
+                className="mt-2 w-full bg-white text-purple-700 rounded-xl py-2.5 text-sm font-bold shadow-sm disabled:opacity-50 hover:bg-purple-50 transition-colors">
                 {adviceLoading?"检索知识库 + 装填弹药…":"获取应对方案"}
               </button>
               {advice && (
@@ -810,7 +810,7 @@ export default function Home() {
                 <textarea rows={8} className={`${inputCls} mb-2`} placeholder={"例：\n我：王总，报价单您看了吗\n客户：看了，价格还是偏高，我们预算有限"}
                   value={chatText} onChange={e=>setChatText(e.target.value)}/>
                 <button onClick={parseChat} disabled={parsing||!chatText.trim()}
-                  className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white rounded-lg py-2.5 font-medium disabled:bg-slate-300 shadow-sm">
+                  className="w-full bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white rounded-lg py-2.5 font-medium disabled:bg-slate-300 shadow-xs">
                   {parsing?"解析中…":"开始解析"}
                 </button>
               </>
@@ -824,7 +824,7 @@ export default function Home() {
                   <div className="bg-purple-50 rounded-lg p-3 relative">
                     <div className="text-xs text-purple-500 mb-1">💬 建议回复</div>
                     <span className="text-slate-700">{parsed.reply_suggestion}</span>
-                    <button onClick={()=>copyText(parsed.reply_suggestion,"reply")} className="absolute top-2 right-2 text-xs bg-white px-1.5 py-0.5 rounded-md shadow">{copiedId==="reply"?"✓":"复制"}</button>
+                    <button onClick={()=>copyText(parsed.reply_suggestion,"reply")} className="absolute top-2 right-2 text-xs bg-white px-1.5 py-0.5 rounded-md shadow-sm">{copiedId==="reply"?"✓":"复制"}</button>
                   </div>
                 )}
                 <div className="flex gap-2 pt-2">
@@ -944,7 +944,7 @@ const [msg,setMsg]=useState<{ok:boolean;text:string} | null>();
     }catch(e:any){setMsg({ok:false,text:e.message});}finally{setSaving(false);}
   }
 
-  const inputCls="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white";
+  const inputCls="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white";
 
   return (
     <div className="space-y-3">
@@ -952,8 +952,8 @@ const [msg,setMsg]=useState<{ok:boolean;text:string} | null>();
         当前：<b>{isCustom?`${cfg.provider.split("|")[0]}（自定义）`:KNOWN_PROVIDERS[cfg.provider]?.label||cfg.provider}</b> · 模型 <b>{cfg.model||"(默认)"}</b> · Key {cfg.hasKey?"已配置 ✓":"未配置 ✗"}
       </div>
       <div className="flex bg-slate-100 rounded-lg p-0.5">
-        <button onClick={()=>{setMode("preset");setModels([]);}} className={`flex-1 py-1.5 rounded-md text-xs ${mode==="preset"?"bg-white shadow font-medium":"text-slate-500"}`}>常用服务商</button>
-        <button onClick={()=>{setMode("custom");setModels([]);}} className={`flex-1 py-1.5 rounded-md text-xs ${mode==="custom"?"bg-white shadow font-medium":"text-slate-500"}`}>自定义接口</button>
+        <button onClick={()=>{setMode("preset");setModels([]);}} className={`flex-1 py-1.5 rounded-md text-xs ${mode==="preset"?"bg-white shadow-sm font-medium":"text-slate-500"}`}>常用服务商</button>
+        <button onClick={()=>{setMode("custom");setModels([]);}} className={`flex-1 py-1.5 rounded-md text-xs ${mode==="custom"?"bg-white shadow-sm font-medium":"text-slate-500"}`}>自定义接口</button>
       </div>
       {mode==="preset"?(
         <>

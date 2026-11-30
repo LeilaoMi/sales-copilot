@@ -47,7 +47,7 @@ export default function LoginPage() {
     }
   }
 
-  const inputCls = "w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500";
+  const inputCls = "w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:outline-hidden focus:ring-2 focus:ring-blue-500";
 
   return (
     <main className="min-h-screen flex items-center justify-center p-4 bg-gray-50">
@@ -55,14 +55,14 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold text-center mb-1">🎯 销售情报官</h1>
         <p className="text-center text-gray-400 text-sm mb-6">AI 驱动的销售作战助手</p>
 
-        <div className="bg-white border rounded-xl p-5 shadow-sm">
+        <div className="bg-white border rounded-xl p-5 shadow-xs">
           <div className="flex bg-gray-100 rounded-lg p-0.5 mb-4">
             <button onClick={() => setMode("signin")}
-              className={`flex-1 py-1.5 rounded-md text-sm ${mode === "signin" ? "bg-white shadow font-medium" : "text-gray-500"}`}>
+              className={`flex-1 py-1.5 rounded-md text-sm ${mode === "signin" ? "bg-white shadow-sm font-medium" : "text-gray-500"}`}>
               登录
             </button>
             <button onClick={() => setMode("signup")}
-              className={`flex-1 py-1.5 rounded-md text-sm ${mode === "signup" ? "bg-white shadow font-medium" : "text-gray-500"}`}>
+              className={`flex-1 py-1.5 rounded-md text-sm ${mode === "signup" ? "bg-white shadow-sm font-medium" : "text-gray-500"}`}>
               注册
             </button>
           </div>
